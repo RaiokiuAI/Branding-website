@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { NAV } from '@/lib/site';
 import ThemeToggle from './ThemeToggle';
-import { Arrow, Logo } from './ui';
+import { ChatLink, Logo } from './ui';
 
 export default function Header() {
   const pathname = usePathname() || '/';
@@ -43,7 +43,7 @@ export default function Header() {
         <nav className="nav" aria-label="Primary">{links}</nav>
         <div className="header-tools">
           <ThemeToggle />
-          <Link className="btn btn-primary btn-sm header-cta" href="/contact/">Get early access <Arrow /></Link>
+          <ChatLink className="btn btn-primary btn-sm header-cta" />
           <button
             ref={btn}
             className="menu-btn"
@@ -59,7 +59,7 @@ export default function Header() {
       </div>
       <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile">
         {links}
-        <Link className="btn btn-primary" href="/contact/">Get early access <Arrow /></Link>
+        <ChatLink />
       </nav>
     </header>
   );
