@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DemoVideo from '@/components/DemoVideo';
 import ScrollWords from '@/components/ScrollWords';
 import SplitWords from '@/components/SplitWords';
 import { Arrow, JsonLd, Prism } from '@/components/ui';
@@ -15,6 +16,19 @@ const jsonLd = pageJsonLd({
   title,
   description,
   extra: [
+    // The product demo, so search engines can show it as a video result.
+    {
+      '@type': 'VideoObject',
+      '@id': `${SITE.url}/#demo-video`,
+      name: 'Agent Studio by RaiokiuAI: product demo',
+      description: 'Build a team of AI agents, connect your knowledge base and APIs, and go live on WhatsApp, web and voice.',
+      thumbnailUrl: [`${SITE.url}/demo/agent-studio-demo-poster.jpg`],
+      uploadDate: '2026-11-29',
+      duration: 'PT1M28S',
+      contentUrl: `${SITE.url}/demo/agent-studio-demo.mp4`,
+      embedUrl: `${SITE.url}/#demo`,
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
     // `Service`, not `SoftwareApplication`: Google's SoftwareApplication rich result requires
     // `offers` plus ratings/reviews, which we don't publish yet (Ahrefs flagged it as a validation error).
     {
@@ -105,6 +119,10 @@ export default function Home() {
               <Link className="btn btn-primary" href="/contact/">Get early access <Arrow /></Link>
               <Link className="btn btn-ghost" href="/agents/">See the platform</Link>
             </div>
+            <a className="demo-link" href="#demo">
+              <span className="demo-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+              Watch the 90-second demo
+            </a>
           </div>
         </div>
         <span className="scroll-cue" aria-hidden="true">Scroll</span>
@@ -120,6 +138,18 @@ export default function Home() {
               <div className="tick" key={t}><span className="tick-mark" aria-hidden="true" /><h3>{t}</h3><p>{d}</p></div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Act 2½ · The demo */}
+      <section className="act demo-act" id="demo" aria-labelledby="demo-title">
+        <div className="wrap">
+          <div className="demo-head reveal">
+            <span className="eyebrow">Product demo</span>
+            <h2 id="demo-title">See Agent Studio <span className="soft">in action.</span></h2>
+            <p className="demo-lede">Build a team of AI agents, plug in your knowledge and APIs, and go live on WhatsApp, web and voice.</p>
+          </div>
+          <div className="reveal d1"><DemoVideo /></div>
         </div>
       </section>
 
