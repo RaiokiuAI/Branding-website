@@ -1,31 +1,44 @@
 import AccessForm from '@/components/AccessForm';
-import { JsonLd, PageHero, SectionHead } from '@/components/ui';
+import { ChatLink, JsonLd, PageHero, SectionHead } from '@/components/ui';
 import { SITE, pageJsonLd, pageMeta } from '@/lib/site';
 
 const path = '/contact/';
-const title = 'Get early access to RaiokiuAI';
-const description = "Request early access to RaiokiuAI. Tell us the customer journey you want to automate on WhatsApp, web, app or voice, and we'll get in touch.";
+const title = 'Talk to RaiokiuAI: book a call';
+const description = "Book a call with the RaiokiuAI team, or tell us the customer journey you want to automate on WhatsApp, web, app or voice, and we'll get in touch.";
 
 export const metadata = pageMeta({
   path, title, description,
-  ogTitle: 'Get early access to RaiokiuAI',
-  keywords: ['RaiokiuAI early access', 'AI agent demo', 'contact RaiokiuAI', 'WhatsApp AI agent pricing'],
+  ogTitle: 'Talk to RaiokiuAI',
+  keywords: ['book a demo RaiokiuAI', 'AI agent demo', 'contact RaiokiuAI', 'WhatsApp AI agent pricing'],
 });
 
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ path, name: 'Early access', title, description, type: 'ContactPage' })} />
+      <JsonLd data={pageJsonLd({ path, name: 'Contact', title, description, type: 'ContactPage' })} />
       <PageHero
-        crumb="Early access"
+        crumb="Contact"
         title="Bring us your"
         accent="last mile."
-        lede="We're opening early access to a small group of teams. Tell us the journey you want to automate and we'll get back to you."
+        lede="Book a slot with our team to talk through the journey you want to automate, or send us a message and we'll get back to you."
       />
+
+      <section className="section" aria-labelledby="book-title" style={{ paddingTop: 40, paddingBottom: 0 }}>
+        <div className="wrap">
+          <div className="card book-card reveal">
+            <div>
+              <span className="eyebrow">Fastest way</span>
+              <h2 id="book-title">Book a slot with us.</h2>
+              <p>Pick a time that suits you on our calendar. We&apos;ll walk you through the platform and scope your first journey together.</p>
+            </div>
+            <ChatLink className="btn btn-primary btn-lg" label="Book a slot" />
+          </div>
+        </div>
+      </section>
 
       <section className="section" aria-labelledby="form-title" style={{ paddingTop: 40 }}>
         <div className="wrap split">
-          <SectionHead eyebrow="Request access" id="form-title" title="Tell us what you're building." style={{ fontSize: 'clamp(32px,3.6vw,48px)' }}>
+          <SectionHead eyebrow="Prefer writing?" id="form-title" title="Tell us what you're building." style={{ fontSize: 'clamp(32px,3.6vw,48px)' }}>
             <p>Prefer email? Write to <a className="link-arrow" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
             <p>Or follow us on <a className="link-arrow" href={SITE.social.linkedin} target="_blank" rel="noopener me">LinkedIn</a> and <a className="link-arrow" href={SITE.social.x} target="_blank" rel="noopener me">X</a></p>
           </SectionHead>

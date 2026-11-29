@@ -2,7 +2,7 @@ import Link from 'next/link';
 import DemoVideo from '@/components/DemoVideo';
 import ScrollWords from '@/components/ScrollWords';
 import SplitWords from '@/components/SplitWords';
-import { Arrow, JsonLd, Prism } from '@/components/ui';
+import { Arrow, ChatLink, JsonLd, Prism } from '@/components/ui';
 import { SITE, pageJsonLd, pageMeta } from '@/lib/site';
 
 const title = 'RaiokiuAI: AI agents for WhatsApp, web, app & voice';
@@ -116,7 +116,7 @@ export default function Home() {
           <div className="reveal d2">
             <p className="lede">AI agents for every channel, connected to your systems through visual workflows.</p>
             <div className="ctas">
-              <Link className="btn btn-primary" href="/contact/">Get early access <Arrow /></Link>
+              <ChatLink />
               <Link className="btn btn-ghost" href="/agents/">See the platform</Link>
             </div>
             <a className="demo-link" href="#demo">
@@ -191,9 +191,9 @@ export default function Home() {
       <section className="act close-act" aria-labelledby="close-title">
         <Prism fade={false} />
         <div className="wrap close-inner reveal">
-          <span className="eyebrow">Early access</span>
+          <span className="eyebrow">Let&apos;s talk</span>
           <h2 id="close-title">Bring us your<br /><span className="soft">next journey.</span></h2>
-          <Link className="btn btn-primary btn-lg" href="/contact/">Get early access <Arrow /></Link>
+          <ChatLink className="btn btn-primary btn-lg" />
         </div>
       </section>
     </>

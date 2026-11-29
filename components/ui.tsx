@@ -29,6 +29,15 @@ export function Arrow() {
   return <span className="arr" aria-hidden="true">→</span>;
 }
 
+/** "Chat with us": opens the Calendly booking page in a new tab. */
+export function ChatLink({ className = 'btn btn-primary', label = 'Chat with us' }: { className?: string; label?: string }) {
+  return (
+    <a className={className} href={SITE.booking} target="_blank" rel="noopener">
+      {label} <Arrow /><span className="sr-only"> (opens Calendly in a new tab)</span>
+    </a>
+  );
+}
+
 export function Prism({ second = false, fade = true }: { second?: boolean; fade?: boolean }) {
   return (
     <div className="prism" aria-hidden="true">
@@ -78,11 +87,11 @@ export function Cta({ title = <>Your next customer journey<br />is a canvas away
       <div className="wrap">
         <div className="cta grain reveal">
           <Prism fade={false} />
-          <span className="eyebrow">Early access</span>
+          <span className="eyebrow">Let&apos;s talk</span>
           <h2 id="cta-title" style={{ marginTop: 20 }}>{title}</h2>
-          <p>Build the workflow, then give it a voice. We&apos;re opening early access to a small group of teams.</p>
+          <p>Build the workflow, then give it a voice. Book a slot with our team and we&apos;ll walk you through it.</p>
           <div className="ctas">
-            <Link className="btn btn-primary" href="/contact/">Get early access <Arrow /></Link>
+            <ChatLink />
             <Link className="btn btn-ghost" href="/use-cases/">See use cases</Link>
           </div>
         </div>

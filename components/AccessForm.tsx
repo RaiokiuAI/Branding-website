@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site';
 import { Arrow } from './ui';
 
 /**
- * Early-access form. There is no backend on a static GitHub Pages site, so submitting
+ * Contact form. There is no backend on a static GitHub Pages site, so submitting
  * opens the visitor's email app with the details filled in. Swap this for a form
  * service (Formspree, Tally, a serverless function) when one is available.
  */
@@ -19,7 +19,7 @@ export default function AccessForm() {
     if (!form.reportValidity()) return;
     const d = new FormData(form);
     const get = (k: string) => String(d.get(k) ?? '');
-    const subject = `Early access request: ${get('company') || get('name')}`;
+    const subject = `Website enquiry: ${get('company') || get('name')}`;
     const body = [
       `Name: ${get('name')}`,
       `Work email: ${get('email')}`,
