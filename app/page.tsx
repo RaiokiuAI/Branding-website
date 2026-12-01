@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import ScrollWords from '@/components/ScrollWords';
 import SplitWords from '@/components/SplitWords';
+import DemoVideo from '@/components/DemoVideo';
+import AboutOverview from '@/components/AboutOverview';
+import FAQ from '@/components/FAQ';
 import { Arrow, JsonLd, Prism } from '@/components/ui';
 import { SITE, pageJsonLd, pageMeta } from '@/lib/site';
 
@@ -38,6 +41,19 @@ const jsonLd = pageJsonLd({
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Security and observability', url: `${SITE.url}/security/` } },
         ],
       },
+    },
+    // FAQPage schema for search engines and AI answer engines
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faqpage`,
+      mainEntity: homepageFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: typeof faq.answer === 'string' ? faq.answer : '',
+        },
+      })),
     },
   ],
 });
@@ -83,6 +99,33 @@ const doors: { n: string; k: string; title: string; sub: string; href: string }[
   { n: '03', k: 'Channels', title: 'Every channel.', sub: 'Messaging, web and app chat, and voice.', href: '/channels/' },
 ];
 
+const homepageFaqs = [
+  {
+    question: 'What can RaiokiuAI agents do?',
+    answer: 'RaiokiuAI agents can answer questions, capture and validate information, update business records, schedule tasks, follow up with customers, and hand off to human agents. They work across WhatsApp, web chat, app chat, and voice.',
+  },
+  {
+    question: 'Which channels does RaiokiuAI support?',
+    answer: 'RaiokiuAI agents work on WhatsApp (using the WhatsApp Business API), embedded web and app chat, and realtime voice. All channels support both English and Indian languages.',
+  },
+  {
+    question: 'How do I connect agents to my business systems?',
+    answer: 'Use visual workflows to connect your agents to APIs, databases, and business logic. Workflows can be deployed as REST API endpoints or MCP servers, making integration seamless with your existing systems.',
+  },
+  {
+    question: 'Does RaiokiuAI include guardrails and safety?',
+    answer: 'Yes. Every agent includes guardrails to constrain behavior, per-turn execution tracing, cost tracking, encrypted secrets management, role-based access control, and PII-masked logs.',
+  },
+  {
+    question: 'Can I publish workflows as APIs?',
+    answer: 'Yes. Workflows can be published as REST API endpoints or MCP (Model Context Protocol) servers, allowing seamless integration with other applications and services.',
+  },
+  {
+    question: 'Is RaiokiuAI suitable for Indian businesses?',
+    answer: 'Absolutely. RaiokiuAI is built for Indian businesses with WhatsApp-first deployment, support for Indian languages (Hindi, Tamil, Telugu, Bengali and more), and amounts spoken in lakhs and crores.',
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -122,6 +165,15 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Demo Video Showcase */}
+      <DemoVideo
+        eyebrow="Platform Demo"
+        title="See RaiokiuAI in Action"
+        description="Watch how RaiokiuAI agents work across channels with real-time interactions, memory, tools, and guardrails."
+        videoSrc="/videos/raiokuiai2.mp4"
+        posterSrc="/logo-mark.png"
+      />
 
       {/* Act 3 · The product, in one picture */}
       <section className="act product-act" aria-labelledby="loop-title">
@@ -166,6 +218,12 @@ export default function Home() {
           <Link className="btn btn-primary btn-lg" href="/contact/">Get early access <Arrow /></Link>
         </div>
       </section>
+
+      {/* Overview section for AI answer engines */}
+      <AboutOverview />
+
+      {/* FAQ for homepage */}
+      <FAQ items={homepageFaqs} id="homepage-faq" title="Common questions about RaiokiuAI" />
     </>
   );
 }

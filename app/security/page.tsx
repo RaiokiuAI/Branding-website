@@ -1,4 +1,5 @@
 import { Cta, Ic, Icon, JsonLd, PageHero, SectionHead } from '@/components/ui';
+import FAQ from '@/components/FAQ';
 import { pageJsonLd, pageMeta } from '@/lib/site';
 
 const path = '/security/';
@@ -17,10 +18,58 @@ const blocks: { icon: React.ReactNode; title: string; kv: [string, string][] }[]
   { icon: Icon.lock, title: 'Security & tenancy', kv: [['Teams', 'admin · write · read access control'], ['Secrets', 'encrypted, never shown to the LLM'], ['Keys', 'hashed team API keys'], ['Logs', 'PII masked']] },
 ];
 
+const securityFaqs = [
+  {
+    question: 'How are secrets encrypted in RaiokiuAI?',
+    answer: 'Secrets are encrypted at rest and in transit. They are never shown to the LLM or logged. Each secret is accessed only by explicitly named nodes, and audit trails track all secret access.',
+  },
+  {
+    question: 'How does RaiokiuAI handle API keys?',
+    answer: 'Team API keys are hashed and never stored in plaintext. Keys are rotated automatically, and old keys can be revoked immediately. Access is controlled through fine-grained permissions.',
+  },
+  {
+    question: 'Does RaiokiuAI redact PII from logs and transcripts?',
+    answer: 'Yes. PII such as phone numbers, card numbers, and ID numbers are automatically redacted from transcripts, logs, and audio. For voice calls, redacted numbers are replaced with a beep or silence.',
+  },
+  {
+    question: 'What guardrails are available to control agent behavior?',
+    answer: 'Guardrails include limits on tool calls and iterations per turn, timeouts with graceful fallback answers, run budgets with per-node cost limits, and back-pressure controls to prevent system overload.',
+  },
+  {
+    question: 'What tracing and observability does RaiokiuAI provide?',
+    answer: 'RaiokiuAI provides per-turn tracing with spans for each node, per-message latency tracking, token and spend tracking per flow and agent, and full APM logs and metrics.',
+  },
+  {
+    question: 'How is access control managed in RaiokiuAI?',
+    answer: 'RaiokiuAI uses role-based access control with admin, write, and read permissions. Automated rule-based quality scoring runs on idle sessions to verify that conversations meet your standards.',
+  },
+];
+
 export default function SecurityPage() {
+  const jsonLd = pageJsonLd({
+    path,
+    name: 'Security',
+    title,
+    description,
+    extra: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${new URL('/security/#faqpage', 'https://raiokiuai.com').href}`,
+        mainEntity: securityFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  });
+
   return (
     <>
-      <JsonLd data={pageJsonLd({ path, name: 'Security', title, description })} />
+      <JsonLd data={jsonLd} />
       <PageHero
         crumb="Security"
         title="Built for production,"
@@ -55,6 +104,8 @@ export default function SecurityPage() {
           </div>
         </div>
       </section>
+
+      <FAQ items={securityFaqs} id="security-faq" title="Questions about security and observability" />
 
       <Cta />
     </>

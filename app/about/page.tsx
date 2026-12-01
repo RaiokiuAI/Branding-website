@@ -1,4 +1,5 @@
 import { Cta, JsonLd, PageHero, SectionHead } from '@/components/ui';
+import FAQ from '@/components/FAQ';
 import { pageJsonLd, pageMeta } from '@/lib/site';
 
 const path = '/about/';
@@ -17,10 +18,59 @@ const beliefs: [string, string][] = [
   ['Real outcomes', 'Every conversation traced, scored and costed, so results are measured rather than assumed.'],
 ];
 
+const aboutFaqs = [
+  {
+    question: 'Why did you start RaiokiuAI?',
+    answer: 'Most AI agents don't actually do anything—they chat and hand off a link. We built RaiokiuAI because the gap between talking and acting is where real business problems live. We wanted to build agents that finish the job.',
+  },
+  {
+    question: 'Why focus on WhatsApp and voice?',
+    answer: 'WhatsApp is the largest messaging platform in India, and voice is how most Indians prefer to interact. These are the channels where real customers live. Building AI for channels where people don't go misses the point.',
+  },
+  {
+    question: 'What does "Real outcomes" mean?',
+    answer: 'Every conversation should be traceable, measured, and costed. That way you know what your agents actually accomplished, not what you hope they accomplished. That's why tracing, cost tracking, and measurement are built into every agent.',
+  },
+  {
+    question: 'What do you mean by "conversations grounded in real data"?',
+    answer: 'Agents connected to your APIs and databases give answers from your systems, not from what the LLM guesses. If your database says the customer's order is pending, the agent should say that—not guess.',
+  },
+  {
+    question: 'Is RaiokiuAI only for large enterprises?',
+    answer: 'No. We are built for teams, not just enterprises. Startups can get started immediately with early access, and we're committed to supporting the full range from founders to established businesses.',
+  },
+  {
+    question: 'What is your roadmap?',
+    answer: 'We are in early access. Our focus is on making agents faster, smarter, more multilingual, and easier to debug. We're also building more prebuilt agents and use-case templates.',
+  },
+];
+
 export default function AboutPage() {
+  const jsonLd = pageJsonLd({
+    path,
+    name: 'About',
+    title,
+    description,
+    type: 'AboutPage',
+    extra: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${new URL('/about/#faqpage', 'https://raiokiuai.com').href}`,
+        mainEntity: aboutFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: typeof faq.answer === 'string' ? faq.answer : '',
+          },
+        })),
+      },
+    ],
+  });
+
   return (
     <>
-      <JsonLd data={pageJsonLd({ path, name: 'About', title, description, type: 'AboutPage' })} />
+      <JsonLd data={jsonLd} />
       <PageHero
         crumb="About"
         title="Intelligence is everywhere."
@@ -58,6 +108,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <FAQ items={aboutFaqs} id="about-faq" title="Questions about RaiokiuAI" />
 
       <Cta />
     </>

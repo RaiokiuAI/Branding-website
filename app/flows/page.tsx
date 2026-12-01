@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Arrow, Cta, JsonLd, PageHero, SectionHead } from '@/components/ui';
+import FAQ from '@/components/FAQ';
 import { pageJsonLd, pageMeta } from '@/lib/site';
 
 const path = '/flows/';
@@ -14,10 +15,58 @@ export const metadata = pageMeta({
 
 const VARS = '{{variables}}';
 
+const flowsFaqs = [
+  {
+    question: 'What is a visual workflow?',
+    answer: 'A visual workflow is a canvas where you chain LLM calls, API requests, code execution, and logic gates together. Each node outputs data that flows downstream as variables to the next node.',
+  },
+  {
+    question: 'Can I publish a flow as an API endpoint?',
+    answer: 'Yes. Every published flow gets a versioned REST API endpoint with a ready cURL command, documentation, and an execution token. Runs can be synchronous or asynchronous with webhook callbacks.',
+  },
+  {
+    question: 'What is an MCP server?',
+    answer: 'MCP (Model Context Protocol) allows you to turn a flow into a tool that Claude, ChatGPT, and other AI models can call. You can bundle multiple flows into an MCP server and share tools across teams.',
+  },
+  {
+    question: 'How do I add code or APIs to a flow?',
+    answer: 'Use code nodes to run Python or JavaScript in a sandboxed environment with time, memory, and import limits. Use API nodes to make HTTP requests, with responses automatically available as variables for downstream nodes.',
+  },
+  {
+    question: 'What is a Knowledge node?',
+    answer: 'A Knowledge node enables RAG (Retrieval-Augmented Generation) by searching your knowledge bases and injecting relevant context into an LLM node. This keeps answers grounded in your data.',
+  },
+  {
+    question: 'How does RaiokiuAI track timeouts and costs?',
+    answer: 'Each node has individual timeouts and memory limits. The entire flow has a run budget with per-node cost tracking through a single AI gateway key, so you see spend at any granularity.',
+  },
+];
+
 export default function FlowsPage() {
+  const jsonLd = pageJsonLd({
+    path,
+    name: 'Flows',
+    title,
+    description,
+    extra: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${new URL('/flows/#faqpage', 'https://raiokiuai.com').href}`,
+        mainEntity: flowsFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  });
+
   return (
     <>
-      <JsonLd data={pageJsonLd({ path, name: 'Flows', title, description })} />
+      <JsonLd data={jsonLd} />
       <PageHero
         crumb="Flows"
         title="Connect AI, APIs and logic"
@@ -52,6 +101,8 @@ export default function FlowsPage() {
           </div>
         </div>
       </section>
+
+      <FAQ items={flowsFaqs} id="flows-faq" title="Questions about visual workflows" />
 
       <Cta />
     </>

@@ -1,4 +1,5 @@
 import { Cta, JsonLd, PageHero, SectionHead } from '@/components/ui';
+import FAQ from '@/components/FAQ';
 import { pageJsonLd, pageMeta } from '@/lib/site';
 
 const path = '/channels/';
@@ -14,10 +15,58 @@ export const metadata = pageMeta({
 const bars: [string, string][] = [['30%', '-.1s'], ['60%', '-.3s'], ['90%', '-.5s'], ['70%', '-.2s'], ['100%', '-.7s'], ['55%', '-.4s'], ['80%', '-.6s'], ['40%', '-.8s'], ['65%', '-.15s'], ['35%', '-.55s'], ['75%', '-.35s'], ['45%', '-.65s']];
 const langs = ['English', 'हिन्दी', 'தமிழ்', 'తెలుగు', 'ಕನ್ನಡ', 'മലയാളം', 'मराठी', 'ગુજરાતી'];
 
+const channelsFaqs = [
+  {
+    question: 'Which messaging platforms does RaiokiuAI support?',
+    answer: 'RaiokiuAI supports WhatsApp through the WhatsApp Business API, with native UI components including carousels, quick replies, list forms, and call buttons. Rapid-fire messages are automatically merged, and media links are signed.',
+  },
+  {
+    question: 'What is the web and app chat SDK?',
+    answer: 'The web and app chat SDK is a real-time messaging widget that embeds in your website or mobile app with typing indicators, read receipts, cancel functionality, and built-in widgets like cards, pickers, and AI-powered summaries.',
+  },
+  {
+    question: 'How does realtime voice work?',
+    answer: 'Realtime voice provides voice conversations with semantic turn detection, so the agent knows when you've finished speaking. A pre-rendered first message starts the conversation immediately.',
+  },
+  {
+    question: 'What Indian languages does RaiokiuAI support?',
+    answer: 'RaiokiuAI supports English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, and Gujarati across both chat and voice channels. Users can switch languages mid-conversation.',
+  },
+  {
+    question: 'How are numbers spoken in Indian voice conversations?',
+    answer: 'Amounts are read aloud in the Indian way, so "450000" is spoken as "four lakh fifty thousand" instead of "four hundred fifty thousand".',
+  },
+  {
+    question: 'How do I hand off a conversation to a human?',
+    answer: 'Mark a session as transferred and a human takes over in the same thread with the full transcript. The user stays in the same chat interface across all channels.',
+  },
+];
+
 export default function ChannelsPage() {
+  const jsonLd = pageJsonLd({
+    path,
+    name: 'Channels',
+    title,
+    description,
+    extra: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${new URL('/channels/#faqpage', 'https://raiokiuai.com').href}`,
+        mainEntity: channelsFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  });
+
   return (
     <>
-      <JsonLd data={pageJsonLd({ path, name: 'Channels', title, description })} />
+      <JsonLd data={jsonLd} />
       <PageHero
         crumb="Channels"
         title="One agent,"
@@ -71,6 +120,8 @@ export default function ChannelsPage() {
           </div>
         </div>
       </section>
+
+      <FAQ items={channelsFaqs} id="channels-faq" title="Questions about channels" />
 
       <Cta />
     </>
