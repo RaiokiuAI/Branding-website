@@ -46,7 +46,8 @@ export default function Footer() {
             <h2>Company</h2>
             <ul>
               <li><Link href="/about/">About</Link></li>
-              <li><Link href="/contact/">Early access</Link></li>
+              <li><a href={SITE.booking} target="_blank" rel="noopener">Book a call</a></li>
+              <li><Link href="/contact/">Contact</Link></li>
               <li><a href={SITE.social.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
               <li><a href={SITE.social.x} target="_blank" rel="noopener me">X (Twitter)</a></li>
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>

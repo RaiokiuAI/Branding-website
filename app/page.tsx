@@ -1,10 +1,10 @@
 import Link from 'next/link';
+import DemoVideo from '@/components/DemoVideo';
 import ScrollWords from '@/components/ScrollWords';
 import SplitWords from '@/components/SplitWords';
-import DemoVideo from '@/components/DemoVideo';
 import AboutOverview from '@/components/AboutOverview';
 import FAQ from '@/components/FAQ';
-import { Arrow, JsonLd, Prism } from '@/components/ui';
+import { Arrow, ChatLink, JsonLd, Prism } from '@/components/ui';
 import { SITE, pageJsonLd, pageMeta } from '@/lib/site';
 
 const title = 'RaiokiuAI: AI agents for WhatsApp, web, app & voice';
@@ -12,12 +12,53 @@ const description = SITE.description;
 
 export const metadata = pageMeta({ path: '/', title, ogTitle: `RaiokiuAI — ${SITE.tagline}`, description });
 
+// FAQ data must be declared before jsonLd that uses it
+const homepageFaqs = [
+  {
+    question: 'What can RaiokiuAI agents do?',
+    answer: 'RaiokiuAI agents can answer questions, capture and validate information, update business records, schedule tasks, follow up with customers, and hand off to human agents. They work across WhatsApp, web chat, app chat, and voice.',
+  },
+  {
+    question: 'Which channels does RaiokiuAI support?',
+    answer: 'RaiokiuAI agents work on WhatsApp (using the WhatsApp Business API), embedded web and app chat, and realtime voice. All channels support both English and Indian languages.',
+  },
+  {
+    question: 'How do I connect agents to my business systems?',
+    answer: 'Use visual workflows to connect your agents to APIs, databases, and business logic. Workflows can be deployed as REST API endpoints or MCP servers, making integration seamless with your existing systems.',
+  },
+  {
+    question: 'Does RaiokiuAI include guardrails and safety?',
+    answer: 'Yes. Every agent includes guardrails to constrain behavior, per-turn execution tracing, cost tracking, encrypted secrets management, role-based access control, and PII-masked logs.',
+  },
+  {
+    question: 'Can I publish workflows as APIs?',
+    answer: 'Yes. Workflows can be published as REST API endpoints or MCP (Model Context Protocol) servers, allowing seamless integration with other applications and services.',
+  },
+  {
+    question: 'Is RaiokiuAI suitable for Indian businesses?',
+    answer: 'Absolutely. RaiokiuAI is built for Indian businesses with WhatsApp-first deployment, support for Indian languages (Hindi, Tamil, Telugu, Bengali and more), and amounts spoken in lakhs and crores.',
+  },
+];
+
 const jsonLd = pageJsonLd({
   path: '/',
   name: 'Home',
   title,
   description,
   extra: [
+    // The product demo, so search engines can show it as a video result.
+    {
+      '@type': 'VideoObject',
+      '@id': `${SITE.url}/#demo-video`,
+      name: 'Agent Studio by RaiokiuAI: product demo',
+      description: 'Build a team of AI agents, connect your knowledge base and APIs, and go live on WhatsApp, web and voice.',
+      thumbnailUrl: [`${SITE.url}/demo/agent-studio-demo-poster.jpg`],
+      uploadDate: '2026-11-29',
+      duration: 'PT1M28S',
+      contentUrl: `${SITE.url}/demo/agent-studio-demo.mp4`,
+      embedUrl: `${SITE.url}/#demo`,
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
     // `Service`, not `SoftwareApplication`: Google's SoftwareApplication rich result requires
     // `offers` plus ratings/reviews, which we don't publish yet (Ahrefs flagged it as a validation error).
     {
@@ -99,33 +140,6 @@ const doors: { n: string; k: string; title: string; sub: string; href: string }[
   { n: '03', k: 'Channels', title: 'Every channel.', sub: 'Messaging, web and app chat, and voice.', href: '/channels/' },
 ];
 
-const homepageFaqs = [
-  {
-    question: 'What can RaiokiuAI agents do?',
-    answer: 'RaiokiuAI agents can answer questions, capture and validate information, update business records, schedule tasks, follow up with customers, and hand off to human agents. They work across WhatsApp, web chat, app chat, and voice.',
-  },
-  {
-    question: 'Which channels does RaiokiuAI support?',
-    answer: 'RaiokiuAI agents work on WhatsApp (using the WhatsApp Business API), embedded web and app chat, and realtime voice. All channels support both English and Indian languages.',
-  },
-  {
-    question: 'How do I connect agents to my business systems?',
-    answer: 'Use visual workflows to connect your agents to APIs, databases, and business logic. Workflows can be deployed as REST API endpoints or MCP servers, making integration seamless with your existing systems.',
-  },
-  {
-    question: 'Does RaiokiuAI include guardrails and safety?',
-    answer: 'Yes. Every agent includes guardrails to constrain behavior, per-turn execution tracing, cost tracking, encrypted secrets management, role-based access control, and PII-masked logs.',
-  },
-  {
-    question: 'Can I publish workflows as APIs?',
-    answer: 'Yes. Workflows can be published as REST API endpoints or MCP (Model Context Protocol) servers, allowing seamless integration with other applications and services.',
-  },
-  {
-    question: 'Is RaiokiuAI suitable for Indian businesses?',
-    answer: 'Absolutely. RaiokiuAI is built for Indian businesses with WhatsApp-first deployment, support for Indian languages (Hindi, Tamil, Telugu, Bengali and more), and amounts spoken in lakhs and crores.',
-  },
-];
-
 export default function Home() {
   return (
     <>
@@ -145,9 +159,13 @@ export default function Home() {
           <div className="reveal d2">
             <p className="lede">AI agents for every channel, connected to your systems through visual workflows.</p>
             <div className="ctas">
-              <Link className="btn btn-primary" href="/contact/">Get early access <Arrow /></Link>
+              <ChatLink />
               <Link className="btn btn-ghost" href="/agents/">See the platform</Link>
             </div>
+            <a className="demo-link" href="#demo">
+              <span className="demo-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+              Watch the 90-second demo
+            </a>
           </div>
         </div>
         <span className="scroll-cue" aria-hidden="true">Scroll</span>
@@ -166,14 +184,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Demo Video Showcase */}
-      <DemoVideo
-        eyebrow="Platform Demo"
-        title="See RaiokiuAI in Action"
-        description="Watch how RaiokiuAI agents work across channels with real-time interactions, memory, tools, and guardrails."
-        videoSrc="/videos/raiokuiai2.mp4"
-        posterSrc="/logo-mark.png"
-      />
+      {/* Act 2½ · The demo */}
+      <section className="act demo-act" id="demo" aria-labelledby="demo-title">
+        <div className="wrap">
+          <div className="demo-head reveal">
+            <span className="eyebrow">Product demo</span>
+            <h2 id="demo-title">See Agent Studio <span className="soft">in action.</span></h2>
+            <p className="demo-lede">Build a team of AI agents, plug in your knowledge and APIs, and go live on WhatsApp, web and voice.</p>
+          </div>
+          <div className="reveal d1"><DemoVideo /></div>
+        </div>
+      </section>
 
       {/* Act 3 · The product, in one picture */}
       <section className="act product-act" aria-labelledby="loop-title">
@@ -213,9 +234,9 @@ export default function Home() {
       <section className="act close-act" aria-labelledby="close-title">
         <Prism fade={false} />
         <div className="wrap close-inner reveal">
-          <span className="eyebrow">Early access</span>
+          <span className="eyebrow">Let&apos;s talk</span>
           <h2 id="close-title">Bring us your<br /><span className="soft">next journey.</span></h2>
-          <Link className="btn btn-primary btn-lg" href="/contact/">Get early access <Arrow /></Link>
+          <ChatLink className="btn btn-primary btn-lg" />
         </div>
       </section>
 

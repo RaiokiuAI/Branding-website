@@ -5,6 +5,8 @@ export const SITE = {
   url: 'https://raiokiuai.com',
   // TODO: confirm this inbox exists before launch. The contact form and footer use it.
   email: 'hello@raiokiuai.com',
+  // Calendly page where visitors book a call. Every "Chat with us" button opens it.
+  booking: 'https://calendly.com/raiokiuai',
   googleVerification: 'pD_A6esc7pXNT6zjpIr39VTtAd4gfvhR9Ha9sEccFEc',
   // Other names people search for; used as schema.org alternateName.
   alternateNames: ['Raiokiu AI', 'raiokiuai', 'Raiokiu'],

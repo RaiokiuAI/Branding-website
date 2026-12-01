@@ -26,7 +26,7 @@ const channelsFaqs = [
   },
   {
     question: 'How does realtime voice work?',
-    answer: 'Realtime voice provides voice conversations with semantic turn detection, so the agent knows when you've finished speaking. A pre-rendered first message starts the conversation immediately.',
+    answer: 'Realtime voice provides voice conversations with semantic turn detection, so the agent knows when you\'ve finished speaking. A pre-rendered first message starts the conversation immediately.',
   },
   {
     question: 'What Indian languages does RaiokiuAI support?',

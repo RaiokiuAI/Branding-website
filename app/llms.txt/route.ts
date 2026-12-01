@@ -10,7 +10,7 @@ const pages: [string, string, string][] = [
   ['/use-cases/', 'Use cases', 'What agents do: answer questions, capture leads, schedule, update records, follow up and hand off to people.'],
   ['/security/', 'Security', 'Guardrails, per-turn tracing, cost tracking, encrypted secrets, role-based access and PII-masked logs.'],
   ['/about/', 'About', 'Why RaiokiuAI exists and what the company believes.'],
-  ['/contact/', 'Early access', 'Request early access to the platform.'],
+  ['/contact/', 'Contact', 'Book a call with the team or send a message about the journey you want to automate.'],
 ];
 
 export function GET() {
@@ -51,6 +51,7 @@ export function GET() {
     `- LinkedIn: ${SITE.social.linkedin}`,
     `- X (Twitter): ${SITE.social.x}`,
     `- Email: ${SITE.email}`,
+    `- Book a call: ${SITE.booking}`,
     `- Status: early access`,
     `- Region: India`,
     '',
